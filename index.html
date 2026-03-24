@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Katy 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+}
+
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url('https://i.imgur.com/8bKQX6G.png');
+  opacity: 0.2;
+  animation: moveBg 20s linear infinite;
+}
+
+@keyframes moveBg {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  animation: aparecer 1.5s ease forwards;
+}
+
+@keyframes aparecer {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff4b6e;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.heart {
+  position: absolute;
+  color: #fff;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.8);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="card">
+  <h1>Para Katy 💖</h1>
+  <p id="texto">Desde que llegaste a mi vida, todo es más bonito...</p>
+  <button onclick="cambiarMensaje()">Tócame ❤️</button>
+</div>
+
+<audio id="musica" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+const mensajes = [
+  "Eres lo mejor que me ha pasado 💖",
+  "Te extraño cada segundo 😔❤️",
+  "Aunque estemos lejos, te amo más cada día 🌍",
+  "Eres mi felicidad ✨",
+  "Siempre tú 💕"
+];
+
+function cambiarMensaje() {
+  const random = Math.floor(Math.random() * mensajes.length);
+  document.getElementById("texto").innerText = mensajes[random];
+}
+
+function crearCorazon() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(crearCorazon, 250);
+
+document.addEventListener("click", () => {
+  document.getElementById("musica").play();
+});
+</script>
+
+</body>
+</html>
